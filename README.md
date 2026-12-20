@@ -3,22 +3,25 @@
 Interactive physics sandbox where orbs fall, bounce, collide, and crack the floor on impact. The
 floor deforms permanently and the crack patterns are procedurally generated.
 
-Each impact carves a bowl-shaped dent into the floor using a cosine falloff curve, and dents
-stack — hit the same spot twice and it digs deeper. Harder impacts do more: under a certain
-force nothing happens, then you get a tiny dent, then a dent with light cracks, up through deep
-craters with heavy branching cracks at the top end. The cracks themselves grow as wobbly
-segmented lines that can randomly branch once or twice as they spread, then get baked onto a
-persistent surface so they don't need to be recomputed every frame.
+Each impact carves a bowl-shaped dent into the floor using a cosine falloff curve. Dents stack,
+so hitting the same spot twice digs it deeper, and harder impacts do more: a soft hit barely
+dents the floor, while a hard one cracks it wide open with branching fractures running out from
+the point of impact. Those cracks grow as wobbly segmented lines that can randomly branch once or
+twice as they spread, then get baked onto the floor permanently so nothing needs to be redrawn
+every frame.
 
-Orbs also roll — each one samples the floor height just to its left and right to estimate the
-local slope and gets pushed downhill accordingly, so they settle into the dents they've made
-instead of just stopping dead. Collisions between orbs use real elastic impulse resolution, with
-a sleep threshold so two resting orbs don't jitter forever.
+Orbs roll too. Each one samples the floor height just to its left and right to estimate the
+local slope and gets pushed downhill, so they settle naturally into the dents they've made
+instead of stopping dead. Collisions between orbs use real elastic impulse physics, with a sleep
+threshold so two resting orbs don't sit there jittering forever.
+
+Controls: click to spawn an orb, click and drag to pick one up and throw it, `C` clears the
+canvas, `Tab` toggles the UI panel, `D` shows debug markers for dent centers and radius rings.
 
 ```bash
 pip install pygame
 python shatter_v2.py
 ```
 
-`shatter.py` is the original v1 prototype, kept for reference — simpler cracks, no UI panel, no
+`shatter.py` is the original v1 prototype, kept for reference. Simpler cracks, no UI panel, no
 orb-on-orb collisions.
